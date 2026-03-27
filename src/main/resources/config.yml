@@ -1,0 +1,81 @@
+# ==========================================
+#         MutePlugin Configuration
+# ==========================================
+# Supports hex colors:  &#RRGGBB (e.g. &#FF5500)
+# Supports legacy codes: &a &b &c &d &e &f &0-9
+#                         &l &m &n &o &r
+#
+# Available placeholders per message (see below each entry)
+# ==========================================
+
+# Default reason when no reason is provided
+default-reason: "Причина не указана"
+
+messages:
+  # Prefix prepended to most messages (set to "" to disable)
+  prefix: "&#FFD700[Mute]&r "
+
+  # ---- Shown to the player who was muted ----
+  # Placeholders: {muter}, {duration}, {reason}
+  muted-player: "&cВы были замьючены администратором &e{muter}&c на &e{duration}&c.\n&cПричина: &e{reason}"
+
+  # Placeholders: {muter}, {reason}
+  muted-player-permanent: "&cВы были навсегда замьючены администратором &e{muter}&c.\n&cПричина: &e{reason}"
+
+  # ---- Shown to the admin who ran /mute ----
+  # Placeholders: {player}, {duration}, {reason}
+  mute-success: "&aИгрок &e{player} &aзамьючен на &e{duration}&a.\n&aПричина: &e{reason}"
+
+  # Placeholders: {player}, {reason}
+  mute-permanent: "&aИгрок &e{player} &aзамьючен навсегда.\n&aПричина: &e{reason}"
+
+  # ---- Shown to the admin who ran /unmute ----
+  # Placeholders: {player}
+  unmute-success: "&aИгрок &e{player} &aуспешно размьючен."
+
+  # ---- Error messages ----
+  # Placeholders: {player}
+  already-muted: "&cИгрок &e{player} &cуже замьючен."
+  not-muted: "&cИгрок &e{player} &cне замьючен."
+  player-not-found: "&cИгрок &e{player} &cне найден."
+
+  # No placeholders
+  no-permission: "&cУ вас недостаточно прав для выполнения этой команды."
+  invalid-time: "&cНеверный формат времени. Примеры: &e1y &c| &e2mo &c| &e3w &c| &e4d &c| &e5h &c| &e6m &c| &e7s &c| &eperm"
+
+  # ---- Usage hints ----
+  usage-mute: "&cИспользование: &e/mute <игрок> <время|perm> [причина]\n&e/mute list &c| &e/mute check <игрок>"
+  usage-unmute: "&cИспользование: &e/unmute <игрок>"
+
+  # ---- Shown to muted player when trying to chat ----
+  # Placeholders: {remaining}
+  chat-blocked: "&cВы замьючены! Оставшееся время: &e{remaining}&c."
+
+  # No placeholders
+  chat-blocked-permanent: "&cВы замьючены навсегда и не можете писать в чат!"
+
+  # ---- Staff notifications (requires muteplugin.notify) ----
+  # Placeholders: {player}, {muter}, {duration}, {reason}
+  mute-notify: "&#FFD700[Mute] &e{player} &aзамьючен на &e{duration} &aадминистратором &e{muter}&a. Причина: &e{reason}"
+
+  # Placeholders: {player}, {muter}, {reason}
+  mute-notify-permanent: "&#FFD700[Mute] &e{player} &aнавсегда замьючен администратором &e{muter}&a. Причина: &e{reason}"
+
+  # Placeholders: {player}, {muter}
+  unmute-notify: "&#FFD700[Mute] &e{player} &aразмьючен администратором &e{muter}&a."
+
+  # ---- /mute check output ----
+  # Placeholders: {player}, {muter}, {duration}, {reason}
+  check-muted: "&aИгрок &e{player} &aзамьючен.\n  &7Мьютер: &e{muter}\n  &7Оставшееся время: &e{duration}\n  &7Причина: &e{reason}"
+
+  # Placeholders: {player}, {muter}, {reason}
+  check-muted-permanent: "&aИгрок &e{player} &aзамьючен навсегда.\n  &7Мьютер: &e{muter}\n  &7Причина: &e{reason}"
+
+  # Placeholders: {player}
+  check-not-muted: "&aИгрок &e{player} &aне замьючен."
+
+  # ---- /mute list output ----
+  list-header: "&#FFD700=== Замьюченные игроки ({count}) ==="
+  list-entry: "  &e{player} &7| Осталось: &f{remaining} &7| Мьютер: &f{muter} &7| Причина: &f{reason}"
+  list-entry-permanent: "  &e{player} &7| &cНавсегда &7| Мьютер: &f{muter} &7| Причина: &f{reason}"
+  list-empty: "&aНет замьюченных игроков."

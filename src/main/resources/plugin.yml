@@ -1,0 +1,35 @@
+name: MutePlugin
+version: '${project.version}'
+main: dev.kingmihailp.muteplugin.MutePlugin
+api-version: '1.21'
+description: A Paper plugin to mute players for a specified duration
+authors:
+  - kingmihailp
+
+commands:
+  mute:
+    description: Mute a player for a specified duration
+    usage: /mute <player> <duration|perm> [reason] | /mute list | /mute check <player>
+    permission: muteplugin.mute
+    aliases:
+      - gmute
+  unmute:
+    description: Unmute a player
+    usage: /unmute <player>
+    permission: muteplugin.unmute
+    aliases:
+      - gunmute
+
+permissions:
+  muteplugin.mute:
+    description: Allows muting players
+    default: op
+  muteplugin.unmute:
+    description: Allows unmuting players
+    default: op
+  muteplugin.bypass:
+    description: Bypass mute restrictions (can chat even when muted)
+    default: false
+  muteplugin.notify:
+    description: Receive notifications when players are muted/unmuted
+    default: op
